@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { newsreader, plex, signatureFlowing, signatureHand, signatureQuick, sourceSerif } from "./fonts";
+import { preload } from "react-dom";
+import "./fonts.css";
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
 
@@ -11,11 +12,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0F6E5F" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Used on every page; the others load when something needs them.
+  for (const file of ["ibm-plex-sans-latin", "newsreader-latin"]) preload(`/fonts/${file}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
-    <html
-      lang="en"
-      className={`${plex.variable} ${newsreader.variable} ${sourceSerif.variable} ${signatureFlowing.variable} ${signatureQuick.variable} ${signatureHand.variable}`}
-    >
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

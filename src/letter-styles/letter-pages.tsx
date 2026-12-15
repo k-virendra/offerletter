@@ -31,6 +31,23 @@ export function paginate(heights: { first: number[]; rest: number[] }, capacity:
   return pages;
 }
 
+/**
+ * Loads every font the text inside `root` uses. document.fonts.ready alone isn't enough: it also resolves before the
+ * browser has started on a font, and a letter measured in a stand-in font breaks its pages in the wrong places.
+ */
+async function loadFonts(root: HTMLElement | null) {
+  const texts = new Map<string, string>();
+  const walker = root ? document.createTreeWalker(root, NodeFilter.SHOW_TEXT) : null;
+  while (walker?.nextNode()) {
+    const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(walker.currentNode.parentElement!);
+    const font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`;
+    texts.set(font, (texts.get(font) ?? "") + walker.currentNode.textContent);
+  }
+  // A font that can't be loaded shouldn't stop the letter: it's laid out in the next one in its list.
+  await Promise.all([...texts].map(([font, text]) => document.fonts.load(font, text).catch(() => undefined)));
+  await document.fonts.ready;
+}
+
 const noSubscription = () => () => {};
 
 /**
@@ -97,9 +114,10 @@ export function LetterPages({
     if (inBrowser) measure();
   }, [measure, inBrowser]);
   useEffect(() => {
+    if (!inBrowser) return;
     // Web fonts change line breaks: measure again once they're in.
     let cancelled = false;
-    document.fonts?.ready.then(() => {
+    void loadFonts(probeRef.current).then(() => {
       if (cancelled) return;
       measure();
       setFontsReady(true);
@@ -107,7 +125,7 @@ export function LetterPages({
     return () => {
       cancelled = true;
     };
-  }, [measure]);
+  }, [measure, inBrowser]);
 
   const pageList = layout?.items === items ? layout.pages : [items.map((_, index) => index)];
   const count = pageList.length;
