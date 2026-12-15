@@ -3,7 +3,7 @@ import { PDFDict, PDFDocument, PDFName, PDFString } from "pdf-lib";
 import { extractText, getDocumentProxy } from "unpdf";
 import { LENA_VALUES, sampleValues } from "../src/lib/letter/samples";
 import { signRenderToken } from "../src/lib/pdf/token";
-import { createTestUser, seedCompanies, seedLetter, signInAsNewUser, testAdmin } from "./support/accounts";
+import { createTestUser, seedCompanies, seedLetter, signInAsNewUser, testAdmin, withUpcomingDates } from "./support/accounts";
 
 // PDFs: watermarked previews through the API (headless Chrome on the server), issued versions with stored final
 // PDFs, every style in every launch country through the print page, and pixel snapshots of page 1 per style.
@@ -118,10 +118,10 @@ test.describe("issued versions", () => {
     test.skip(isMobile, "Server-side PDFs don't depend on the device.");
     const { userId } = await signInAsNewUser(page, "pdf-issue", "/dashboard");
     const [company] = await seedCompanies(userId, ["Sample Analytics Inc."]);
-    const incomplete = await seedLetter(userId, company!.id, { jurisdiction: "US-NY", values: { ...sampleValues("US-NY"), "position.job_title": "" } });
+    const incomplete = await seedLetter(userId, company!.id, { jurisdiction: "US-NY", values: { ...withUpcomingDates(sampleValues("US-NY")), "position.job_title": "" } });
     expect((await page.request.post(`/api/dev/letters/${incomplete}/issue`)).status()).toBe(422);
 
-    const letterId = await seedLetter(userId, company!.id, { jurisdiction: "US-NY", template: "modern", values: sampleValues("US-NY") });
+    const letterId = await seedLetter(userId, company!.id, { jurisdiction: "US-NY", template: "modern", values: withUpcomingDates(sampleValues("US-NY")) });
     const issued = await page.request.post(`/api/dev/letters/${letterId}/issue`);
     expect(issued.status()).toBe(200);
     const first = (await issued.json()) as { version: number; pdfPath: string; contentHash: string; versionId: string };

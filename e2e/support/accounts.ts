@@ -1,6 +1,8 @@
 import type { Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import type { Database, TablesInsert } from "../../src/lib/supabase/database.types";
+import { todayIso } from "../../src/lib/template/format";
+import { addDays } from "../../src/lib/websites/periods";
 import { uniqueEmail } from "./mailpit";
 
 // Test accounts and data on the local Supabase stack. Sign-in uses a server-generated magic link that goes through
@@ -74,6 +76,13 @@ export async function createTestUser(label: string) {
   if (created.error || !created.data.user) throw new Error(`createUser failed: ${created.error?.message}`);
   return created.data.user.id;
 }
+
+/** Sample answers with dates still to come: a letter can't be paid for or issued once its reply-by or start date has passed. */
+export const withUpcomingDates = <T extends Record<string, unknown>>(values: T) => ({
+  ...values,
+  "acceptance.reply_by": addDays(todayIso(), 30),
+  "position.start_date": addDays(todayIso(), 60),
+});
 
 /** A draft letter with the given answers. */
 export async function seedLetter(

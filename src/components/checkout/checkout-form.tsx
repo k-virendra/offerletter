@@ -222,16 +222,21 @@ export function AgreementCheckbox({ checked, error, onChange, children }: { chec
   );
 }
 
-/** "the Terms and the Refund and cancellation policy", linked. */
+/** "Terms, Refund policy and Cancellation policy", linked. */
 export function PolicyLinks() {
+  const link = "font-semibold text-evergreen-700 underline underline-offset-2";
   return (
     <>
-      <Link href="/terms" target="_blank" className="font-semibold text-evergreen-700 underline underline-offset-2">
+      <Link href="/terms" target="_blank" className={link}>
         Terms
+      </Link>
+      ,{" "}
+      <Link href="/refund-policy" target="_blank" className={link}>
+        Refund policy
       </Link>{" "}
-      and the{" "}
-      <Link href="/refunds" target="_blank" className="font-semibold text-evergreen-700 underline underline-offset-2">
-        Refund and cancellation policy
+      and{" "}
+      <Link href="/cancellation-policy" target="_blank" className={link}>
+        Cancellation policy
       </Link>
     </>
   );
@@ -244,7 +249,7 @@ export function PayButton({ busy, price }: { busy: boolean; price: string }) {
         {busy ? <Loader2 aria-hidden className="animate-spin motion-reduce:animate-none" /> : <Lock aria-hidden />}
         {busy ? "Taking you to PayU…" : `Pay ${price} with PayU`}
       </Button>
-      <p className="text-[13px] text-muted">You’ll pay on PayU’s secure page, then come straight back here. We never see your card details.</p>
+      <p className="text-[13px] text-muted">You’ll pay on PayU’s secure page, then come straight back here. We never see your card details. Cash on delivery isn’t available.</p>
     </div>
   );
 }

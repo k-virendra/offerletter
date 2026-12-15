@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import type { Plan } from "@/lib/websites/queries.server";
 import { planMoney } from "@/lib/websites/queries.server";
+import { POLICY } from "@/lib/policy";
 
 /** What the website plan includes and costs: today, then on the 1st of every month. */
 export function PlanSummary({ plan, firstDue, className }: { plan: Plan; firstDue: string; className?: string }) {
@@ -34,7 +35,10 @@ export function PlanSummary({ plan, firstDue, className }: { plan: Plan; firstDu
           <dd className="font-display text-2xl font-medium tabular-nums">{planMoney(plan, plan.monthlyMinor)}</dd>
         </div>
       </dl>
-      <p className="mt-3 text-[13px] text-muted">Charged in Indian rupees through PayU. Ask to cancel any time from your website page.</p>
+      <p className="mt-3 text-[13px] text-muted">
+        Live within {POLICY.websiteWorkingDays} working days. Full refund within {POLICY.websiteFullRefundHours} hours if your domain isn’t registered yet; after that, less the domain’s cost until your
+        website is live. Charged in Indian rupees through PayU. Cancel any time from your website page.
+      </p>
     </aside>
   );
 }

@@ -52,6 +52,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
           {[
             ["Terms", "/terms"],
             ["Privacy", "/privacy"],
+            ["Refunds", "/refund-policy"],
             ["Contact", "/contact"],
             ["Report misuse", "/report-misuse"],
           ].map(([label, href]) => (

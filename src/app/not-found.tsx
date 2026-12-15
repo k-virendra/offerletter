@@ -9,9 +9,14 @@ export default function NotFound() {
       <p className="max-w-[420px] text-[15px] leading-relaxed text-ink-2">
         It may have been moved or deleted, or it belongs to another account.
       </p>
-      <Link href="/dashboard" className="inline-flex min-h-11 items-center font-semibold text-evergreen-600">
-        Go to your letters
-      </Link>
+      <p className="flex flex-wrap justify-center gap-x-6">
+        <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-evergreen-600">
+          Go to the home page
+        </Link>
+        <Link href="/dashboard" className="inline-flex min-h-11 items-center font-semibold text-evergreen-600">
+          Go to your letters
+        </Link>
+      </p>
     </main>
   );
 }

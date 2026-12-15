@@ -51,6 +51,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               Sign out
             </Button>
           </form>
+          <Link href="/contact" className="inline-flex min-h-11 items-center px-2 text-[13px] text-evergreen-600">
+            Help
+          </Link>
           <Link href="/report-misuse" className="inline-flex min-h-11 items-center px-2 text-[13px] text-evergreen-600">
             Report misuse
           </Link>

@@ -3,6 +3,8 @@ import type { FieldValues, LetterContext, LetterState } from "./types";
 // Free corrections: for seven days after payment a paid letter can be fixed and issued again, with the wording it
 // was paid with. It must stay the same offer: the candidate and the job can't change.
 
+export const CORRECTION_DAYS = 7;
+
 export const LOCKED_IN_CORRECTIONS = ["candidate.full_name", "position.job_title"] as const;
 
 // Answers are text or yes/no; an empty answer is the same as none.

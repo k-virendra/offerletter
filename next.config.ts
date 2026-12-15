@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PAGE_ALIASES } from "./src/lib/page-aliases";
 
 // Baseline security headers. The full Content Security Policy is added with the hardening milestone, once the
 // PayU, Turnstile and storage origins are final.
@@ -20,6 +21,9 @@ const nextConfig: NextConfig = {
   // compressed Chromium binary that @sparticuz/chromium unpacks at run time.
   serverExternalPackages: ["puppeteer-core", "@sparticuz/chromium"],
   outputFileTracingIncludes: { "/api/**": ["./node_modules/@sparticuz/chromium/bin/**"] },
+  async redirects() {
+    return Object.entries(PAGE_ALIASES).map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

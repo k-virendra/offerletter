@@ -3,5 +3,5 @@
 export const BRAND = {
   name: "AI Company Wala",
   domain: "aicompanywala.com",
-  supportEmail: "support@aicompanywala.com",
+  supportEmail: "contact@aicompanywala.com",
 } as const;

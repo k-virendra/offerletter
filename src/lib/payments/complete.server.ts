@@ -1,6 +1,7 @@
 import "server-only";
 import { receiptEmail } from "@/lib/email/receipt";
 import { sendEmail } from "@/lib/email/send.server";
+import { CORRECTION_DAYS } from "@/lib/letter/corrections";
 import { languageName } from "@/lib/letter/translation";
 import { appUrl } from "@/lib/payu/gateway.server";
 import { issueLetterVersion, type IssuedVersion } from "@/lib/pdf/issue.server";
@@ -15,8 +16,6 @@ import { formatMoney } from "./prices.server";
 //   1. the letter becomes paid, set back to exactly what was paid for, with seven days of free corrections,
 //   2. version 1 is issued from the letter frozen at checkout, with its final PDF,
 //   3. the receipt is emailed once.
-
-export const CORRECTION_DAYS = 7;
 
 /** When free corrections end for a letter paid at `paidAt`. */
 export function correctionDeadline(paidAt = new Date()): Date {

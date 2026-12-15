@@ -15,6 +15,7 @@ import { getLetter, letterCompany, letterState } from "@/lib/letter/letters.serv
 import { coveredTranslation, languageName } from "@/lib/letter/translation";
 import { correctionDeadline } from "@/lib/payments/complete.server";
 import { activePrices, formatMoney } from "@/lib/payments/prices.server";
+import { POLICY } from "@/lib/policy";
 import { createClient } from "@/lib/supabase/server";
 import { formatDay, todayIso } from "@/lib/template/format";
 
@@ -125,6 +126,9 @@ export default async function CheckoutPage({ params }: PageProps<"/letters/[id]/
             <dd className="font-display text-2xl font-medium tabular-nums">{price}</dd>
           </dl>
           {currencyNote ? <p className="mt-2 text-[13px] text-muted">{currencyNote}</p> : null}
+          <p className="mt-2 text-[13px] text-muted">
+            Delivered online right after payment. Full refund if it isn’t delivered within {POLICY.letterDeliveryHours} hours, or has a fault we can’t fix.
+          </p>
           <h3 className="mt-5 text-sm font-semibold">Included</h3>
           <ul className="mt-2 flex flex-col gap-2 text-sm text-ink-2">
             {[

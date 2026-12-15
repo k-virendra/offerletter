@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- A made-up business, drawn only for the "Example" picture on our own website (see scripts/site-pictures.ts). -->
+<html lang="en">
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0 }
+    body { font: 17px/1.55 "Avenir Next", "Segoe UI", Arial, sans-serif; color: #3b2417; background: #fff8ec }
+    header { display: flex; align-items: center; gap: 34px; padding: 22px 64px; font-weight: 600; font-size: 16px }
+    header b { font: 700 25px Georgia, serif; margin-right: auto; color: #a8481c }
+    header span:last-child { background: #a8481c; color: #fff; border-radius: 999px; padding: 10px 22px }
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 34px 64px 54px }
+    h1 { font: 700 62px/1.04 Georgia, serif; letter-spacing: -1px }
+    .hero p { margin: 20px 0 28px; font-size: 20px; max-width: 460px }
+    .cta { display: inline-block; background: #a8481c; color: #fff; border-radius: 999px; padding: 15px 30px; font-weight: 600 }
+    .art { height: 370px; border-radius: 28px; background: #f3b545; overflow: hidden }
+    .art svg { display: block; width: 100%; height: 100% }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 40px 64px 60px; background: #fff }
+    .card { background: #fff8ec; border-radius: 20px; padding: 24px 26px }
+    .card h2 { font: 700 23px Georgia, serif; margin-bottom: 6px }
+    .card em { font-style: normal; font-weight: 700; color: #a8481c }
+  </style>
+  <header><b>Marigold Bakery</b><span>Home</span><span>Our bakes</span><span>About us</span><span>Contact</span><span>Order on WhatsApp</span></header>
+  <section class="hero">
+    <div>
+      <h1>Fresh bread, warm from the oven by 7 am.</h1>
+      <p>Sourdough, pav and celebration cakes, baked every morning in our neighbourhood kitchen.</p>
+      <span class="cta">See today’s bakes</span>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 560 370" aria-hidden="true">
+        <circle cx="455" cy="85" r="46" fill="#fff0c9" />
+        <rect y="268" width="560" height="102" fill="#8a3713" />
+        <ellipse cx="280" cy="272" rx="222" ry="24" fill="#6d2a0d" />
+        <path d="M86 262c0-92 74-142 152-142s148 50 148 142z" fill="#c9702b" />
+        <path d="M150 168c20 10 32 30 34 52M214 142c18 12 30 34 32 60M282 148c14 14 22 34 22 56" fill="none" stroke="#ffe2ad" stroke-width="11" stroke-linecap="round" />
+        <path d="M352 262c0-54 38-84 80-84s78 30 78 84z" fill="#e08d3c" />
+        <path d="M398 204c12 8 18 20 20 34M442 198c10 10 16 22 16 38" fill="none" stroke="#fff0c9" stroke-width="8" stroke-linecap="round" />
+      </svg>
+    </div>
+  </section>
+  <section class="cards">
+    <div class="card"><h2>Country sourdough</h2><p>Slow-risen for 24 hours. <em>₹180</em></p></div>
+    <div class="card"><h2>Butter pav</h2><p>Six soft rolls, baked at dawn. <em>₹60</em></p></div>
+    <div class="card"><h2>Celebration cakes</h2><p>Made to order in two days. <em>From ₹650</em></p></div>
+  </section>
+</html>

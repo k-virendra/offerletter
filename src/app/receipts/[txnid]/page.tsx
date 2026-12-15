@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/checkout/print-button";
 import { Wordmark } from "@/components/logo";
 import { requireUser } from "@/lib/auth";
+import { receiptSeller } from "@/lib/business";
 import { countryName } from "@/lib/countries";
 import { serverEnv } from "@/lib/env.server";
 import { formatMoney } from "@/lib/payments/prices.server";
@@ -41,7 +42,7 @@ export default async function ReceiptPage({ params }: PageProps<"/receipts/[txni
   const mode = responses.map((r) => r.mode).find((m): m is string => typeof m === "string" && m in METHODS);
   const charged = formatMoney({ currency: payment.currency, amountMinor: payment.amount_minor });
   const price = payment.display_currency && payment.display_amount_minor ? formatMoney({ currency: payment.display_currency, amountMinor: payment.display_amount_minor }) : charged;
-  const seller = serverEnv().RECEIPT_SELLER?.split("|").map((line) => line.trim()).filter(Boolean) ?? [];
+  const seller = receiptSeller(serverEnv().RECEIPT_SELLER);
   const billedTo = [billing.fullName, billing.companyName, billing.address, [billing.postalCode, billing.country ? countryName(billing.country) : ""].filter(Boolean).join(" "), billing.email].filter(
     (line): line is string => Boolean(line),
   );
@@ -68,15 +69,13 @@ export default async function ReceiptPage({ params }: PageProps<"/receipts/[txni
           <header className="flex flex-wrap items-start justify-between gap-6 border-b border-line pb-6">
             <div>
               <Wordmark />
-              {seller.length ? (
-                <address className="mt-3 text-[13px] leading-relaxed text-ink-2 not-italic">
-                  {seller.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </address>
-              ) : null}
+              <address className="mt-3 text-[13px] leading-relaxed text-ink-2 not-italic">
+                {seller.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
             </div>
             <div className="text-right">
               <h1 className="font-display text-3xl font-medium">Receipt</h1>

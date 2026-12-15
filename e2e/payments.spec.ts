@@ -1,7 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import { extractText, getDocumentProxy } from "unpdf";
 import { LENA_VALUES } from "../src/lib/letter/samples";
-import { activePrice, seedCompanies, seedLetter, signInAsNewUser, testAdmin } from "./support/accounts";
+import { todayIso } from "../src/lib/template/format";
+import { addDays } from "../src/lib/websites/periods";
+import { activePrice, seedCompanies, seedLetter, signInAsNewUser, testAdmin, withUpcomingDates } from "./support/accounts";
 
 // Payments against the local PayU simulator (PAYU_MODE=simulator): it checks the request hash, posts a signed
 // response back to the app, sends the webhook a moment later and answers verify_payment, so the real checks run.
@@ -12,7 +14,7 @@ const OUTCOME = { success: "Pay by card — success", pending: /Bank transfer �
 async function newLetter(page: Page, label: string) {
   const { userId, email } = await signInAsNewUser(page, label, "/dashboard");
   const [company] = await seedCompanies(userId, ["Example Engineering GmbH"]);
-  const letterId = await seedLetter(userId, company!.id, { jurisdiction: "DE", values: LENA_VALUES, name: "Lena Hoffmann – Senior Backend Engineer" });
+  const letterId = await seedLetter(userId, company!.id, { jurisdiction: "DE", values: withUpcomingDates(LENA_VALUES), name: "Lena Hoffmann – Senior Backend Engineer" });
   return { userId, email, letterId };
 }
 
@@ -218,7 +220,7 @@ test.describe("payment outcomes", () => {
     expect(unchanged.status()).toBe(409);
     expect((await unchanged.json()).error).toContain("Nothing has changed since version 1");
 
-    await page.locator("#field-position-start_date").fill("2027-01-04");
+    await page.locator("#field-position-start_date").fill(addDays(todayIso(), 75));
     await page.locator("#field-position-start_date").blur();
     await expect(page.getByText("All changes saved")).toBeVisible();
     await page.getByRole("button", { name: "Issue corrected version" }).click();
