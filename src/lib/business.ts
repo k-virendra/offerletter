@@ -7,7 +7,7 @@ export const BUSINESS = {
   legalName: "Virendra Kumar",
   tradeName: BRAND.name,
   address: ["S/O Dhoop Singh", "Bhagana (152)", "Hisar, Haryana 125044"],
-  phone: "+91 9529542216",
+  phone: "+91 9988800334",
   email: BRAND.supportEmail,
   supportHours: "Monday to Saturday, 10 am – 6 pm IST",
   grievanceOfficer: "Virendra Kumar",
