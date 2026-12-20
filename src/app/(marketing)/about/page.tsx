@@ -63,7 +63,7 @@ export default function AboutPage() {
           Who runs {BRAND.name}
         </h2>
         <p className="mt-2 max-w-[680px] leading-relaxed text-ink-2">
-          {BRAND.name} is owned and operated by <strong className="font-semibold text-ink">{operatorName()}</strong>, based in Gurgaon, India. Our address is {addressLine()}. You can email{" "}
+          {BRAND.name} is owned and operated by <strong className="font-semibold text-ink">{operatorName()}</strong>, based in Hisar, India. Our address is {addressLine()}. You can email{" "}
           <a href={`mailto:${BUSINESS.email}`} className="font-semibold text-evergreen-700 underline underline-offset-2">
             {BUSINESS.email}
           </a>{" "}

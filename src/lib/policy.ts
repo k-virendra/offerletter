@@ -5,7 +5,7 @@ import { GRACE_DAYS, ISSUE_DAYS_BEFORE } from "./websites/periods";
 // app enforces come from the code that enforces them; the rest are promises the team keeps by hand.
 
 /** When the policies were last changed (shown on each one). */
-export const POLICIES_UPDATED = "15 December 2026";
+export const POLICIES_UPDATED = "20 December 2026";
 
 export const POLICY = {
   /** Free corrections to a paid letter. */

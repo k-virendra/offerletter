@@ -116,7 +116,7 @@ export default function TermsPage() {
       <h2>11. Complaints and law</h2>
       <p>
         Write to us first, or to our <Link href="/contact#grievance">grievance officer</Link>: most problems are quick to fix. These terms are governed by the laws of India, and the courts in
-        Gurgaon, Haryana have jurisdiction. This doesn’t affect your right to go to a consumer commission.
+        Hisar, Haryana have jurisdiction. This doesn’t affect your right to go to a consumer commission.
       </p>
 
       <h2>12. Changes</h2>

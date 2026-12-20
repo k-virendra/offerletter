@@ -6,7 +6,7 @@ import { BRAND } from "./brand";
 export const BUSINESS = {
   legalName: "Virendra Kumar",
   tradeName: BRAND.name,
-  address: ["1201, A6 Tulip Lemon", "Gurgaon, Haryana", "India, 122101"],
+  address: ["S/O Dhoop Singh", "Bhagana (152)", "Hisar, Haryana 125044"],
   phone: "+91 9529542216",
   email: BRAND.supportEmail,
   supportHours: "Monday to Saturday, 10 am – 6 pm IST",
@@ -16,7 +16,7 @@ export const BUSINESS = {
 /** "Virendra Kumar (sole proprietor)". If the business becomes a company, only this and BUSINESS change. */
 export const operatorName = () => `${BUSINESS.legalName} (sole proprietor)`;
 
-/** "1201, A6 Tulip Lemon, Gurgaon, Haryana, India, 122101". */
+/** "S/O Dhoop Singh, Bhagana (152), Hisar, Haryana 125044". */
 export const addressLine = () => BUSINESS.address.join(", ");
 
 /** tel: link for a phone number written with spaces or dashes. */
