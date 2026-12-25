@@ -30,7 +30,7 @@ function compiled(body: string): TemplateNode[] {
   return nodes;
 }
 
-const LEGAL_SUFFIX = /[\s,]+(gmbh(\s*&\s*co\.?\s*kg)?|ag|se|kg|inc\.?|incorporated|llc|l\.l\.c\.|ltd\.?|limited|pty\.?\s+ltd\.?|plc|bv|b\.v\.|nv|corp\.?|corporation|co\.?)$/i;
+const LEGAL_SUFFIX = /[\s,]+(gmbh(\s*&\s*co\.?\s*kg)?|ag|se|kg|inc\.?|incorporated|llc|l\.l\.c\.|ltd\.?|limited|(pty|pte|private)\.?\s+(ltd\.?|limited)|plc|bv|b\.v\.|nv|corp\.?|corporation|co\.?)$/i;
 
 /** "Example Engineering GmbH" → "Example Engineering", for wordmarks and running headers. */
 export function brandName(legalName: string, tradingName: string | null): string {
@@ -162,8 +162,13 @@ export function buildLetterDocument(context: LetterContext, company: LetterCompa
   };
 
   const inlineRuns = (inlines: Inline[], exact = false): Run[] =>
-    inlines.flatMap((inline): Run[] => {
-      if (inline.kind === "text") return [{ kind: "text", text: inline.text }];
+    inlines.flatMap((inline, index): Run[] => {
+      if (inline.kind === "text") {
+        // "…at Example Pte. Ltd." already ends the sentence: the clause's own full stop would be a second one.
+        const before = inlines[index - 1];
+        const ended = before?.kind === "placeholder" && /^\.(?!\.)/.test(inline.text) && runsText(placeholderRuns(before.key, exact)).endsWith(".");
+        return [{ kind: "text", text: ended ? inline.text.slice(1) : inline.text }];
+      }
       if (inline.kind === "placeholder") return placeholderRuns(inline.key, exact);
       const children = inlineRuns(inline.children, exact);
       return children.length ? [{ kind: inline.kind, children }] : [];

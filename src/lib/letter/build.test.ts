@@ -232,8 +232,19 @@ describe("names and addresses", () => {
     expect(brandName("Example Engineering GmbH", null)).toBe("Example Engineering");
     expect(brandName("Sample Analytics Inc.", null)).toBe("Sample Analytics");
     expect(brandName("Example Studio Pty Ltd", null)).toBe("Example Studio");
+    expect(brandName("Merlion Example Pte. Ltd.", null)).toBe("Merlion Example");
+    expect(brandName("Merlion Example Private Limited", null)).toBe("Merlion Example");
     expect(brandName("Sample Foods Ltd", "Sample Foods")).toBe("Sample Foods");
     expect(brandName("Inc.", null)).toBe("Inc.");
+  });
+
+  it("doesn't print a second full stop after a name that ends in one", () => {
+    const text = (legalName: string) =>
+      buildLetterDocument(contextFor("SG"), { ...EXAMPLE_ENGINEERING, legalName }, state(), { date: "2026-10-16" })
+        .opening.map((block) => ("runs" in block ? runsText(block.runs) : ""))
+        .join(" ");
+    expect(text("Merlion Example Pte. Ltd.")).toContain("at Merlion Example Pte. Ltd. This letter");
+    expect(text("Merlion Example Pte Ltd")).toContain("at Merlion Example Pte Ltd. This letter");
   });
 
   it("splits addresses on lines or commas", () => {

@@ -38,6 +38,11 @@ overrides:
     date_line: "{{date}}"
   CA:
     date_line: "{{date}}"
+  # Paid leave is "annual leave" in Australia and Singapore.
+  AU:
+    facts.holiday: Annual leave
+  SG:
+    facts.holiday: Annual leave
 languages:
   de:
     confidential: Persönlich und vertraulich

@@ -12,7 +12,7 @@ VN VU WF WS YE YT ZA ZM ZW`.split(/\s+/);
 export const COUNTRY_CODES = ISO_CODES as [string, ...string[]];
 
 /** The launch markets, listed first in country pickers. */
-export const LAUNCH_COUNTRY_CODES = ["DE", "IE", "NL", "GB", "AU", "NZ", "CA", "US"] as const;
+export const LAUNCH_COUNTRY_CODES = ["DE", "IE", "NL", "GB", "AU", "NZ", "SG", "CA", "US"] as const;
 
 const names = new Intl.DisplayNames(["en"], { type: "region" });
 

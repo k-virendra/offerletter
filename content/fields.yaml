@@ -24,11 +24,12 @@
   required: true
   sort_order: 50
   default_value: permanent
-  jurisdictions: [DE, IE, NL, GB, AU, NZ, CA]
+  jurisdictions: [DE, IE, NL, GB, AU, NZ, SG, CA]
   options: [{ value: permanent, label: Permanent }, { value: fixed_term, label: Fixed term }]
   jurisdiction_overrides:
+    AU: { help_text: "Most fixed terms can be at most 2 years, extensions included." }
     NZ: { help_text: "A fixed term needs a genuine reason, written into the employment agreement." }
-- { key: position.end_date, section_key: position, label: Fixed term ends on, type: date, sort_order: 60, help_text: Only for fixed-term contracts., jurisdictions: [DE, IE, NL, GB, AU, NZ, CA], validation: { future: true } }
+- { key: position.end_date, section_key: position, label: Fixed term ends on, type: date, sort_order: 60, help_text: Only for fixed-term contracts., jurisdictions: [DE, IE, NL, GB, AU, NZ, SG, CA], validation: { future: true } }
 
 # Workplace
 - { key: workplace.location, section_key: workplace, label: Place of work, type: text, required: true, sort_order: 10, placeholder: "e.g. our Munich office, with up to two days of remote work a week", validation: { max_length: 200 } }
@@ -42,6 +43,7 @@
   jurisdiction_overrides:
     US: { required: false, help_text: Optional. Leave empty to leave it out. }
     AU: { help_text: "Full-time ordinary hours are at most 38 a week under the National Employment Standards.", validation: { max: 38 } }
+    SG: { help_text: "At most 44 a week for employees covered by Part 4 of the Employment Act (basic salary up to $2,600 a month, or $4,500 for manual work)." }
 
 # Pay
 - key: pay.base_amount
@@ -59,6 +61,8 @@
   sort_order: 20
   default_value: year
   options: [{ value: year, label: Year }, { value: month, label: Month }]
+  jurisdiction_overrides:
+    SG: { default_value: month, help_text: Salaries in Singapore are usually agreed per month. }
 - key: pay.frequency
   section_key: compensation
   label: Paid
@@ -78,6 +82,7 @@
     GB: { options: [{ value: monthly, label: Monthly }, { value: weekly, label: Weekly }] }
     AU: { default_value: bi_weekly, options: [{ value: weekly, label: Weekly }, { value: bi_weekly, label: Fortnightly }, { value: monthly, label: Monthly }] }
     NZ: { default_value: bi_weekly, options: [{ value: weekly, label: Weekly }, { value: bi_weekly, label: Fortnightly }, { value: monthly, label: Monthly }] }
+    SG: { help_text: The Employment Act requires pay at least once a month. }
     CA: { default_value: bi_weekly, options: [{ value: bi_weekly, label: Every two weeks }, { value: semi_monthly, label: Twice a month }, { value: monthly, label: Monthly }, { value: weekly, label: Weekly }] }
     US: { default_value: semi_monthly }
 
@@ -111,6 +116,7 @@
       label: Trial period
       default_value: "0"
       options: [{ value: trial_90, label: 90-day trial period }, { value: "0", label: No trial period }]
+    SG: { default_value: "3" }
     CA:
       default_value: "3"
       options: [{ value: "3", label: 3 months }, { value: "6", label: 6 months }, { value: "0", label: No probation }]
@@ -128,6 +134,7 @@
     GB: { help_text: The legal minimum is 5.6 weeks (28 days on a five-day week) and can include bank holidays., validation: { min: 20 } }
     AU: { label: Paid annual leave (days a year), help_text: The National Employment Standards give at least 4 weeks (20 days for full-time)., validation: { min: 20 } }
     NZ: { label: Annual holidays (days a year), help_text: The Holidays Act gives at least 4 weeks after 12 months’ employment., validation: { min: 20 } }
+    SG: { label: Paid annual leave (working days a year), help_text: "The Employment Act gives at least 7 days in the first year, then 1 more day a year up to 14.", validation: { min: 7 } }
     CA: { label: Paid vacation (days a year), help_text: Provincial law gives at least 2 weeks after a year; more after 5 years., validation: { min: 10 } }
     US: { label: Paid time off (days a year) }
 - key: leave.public_holidays
@@ -149,6 +156,7 @@
   options: [{ value: statutory, label: Statutory periods }, { value: custom, label: Agreed period }]
   jurisdiction_overrides:
     DE: { options: [{ value: statutory, label: "Statutory periods (BGB §622)" }, { value: custom, label: Agreed period }] }
+    SG: { options: [{ value: statutory, label: Statutory periods (Employment Act) }, { value: custom, label: Agreed period }], help_text: The company and the employee must have the same notice period. }
     NZ: { label: Notice, default_value: custom, options: [{ value: custom, label: Agreed period }], help_text: New Zealand has no statutory notice period; the agreement sets it. }
 - key: notice.custom_period
   section_key: notice
@@ -159,6 +167,7 @@
   help_text: Only used with an agreed period.
   validation: { max_length: 120 }
   jurisdiction_overrides:
+    SG: { help_text: "Only used with an agreed period, e.g. one month’s notice." }
     NZ: { required: true, help_text: "e.g. four weeks’ notice" }
 - key: pension.terms
   section_key: pension
@@ -172,6 +181,7 @@
     GB: { required: false, help_text: Optional. Add the scheme and employer contribution if you pay more than the minimum. }
     AU: { required: false, help_text: Optional. Add anything on top of the superannuation guarantee. }
     NZ: { required: false, help_text: Optional. Add any employer contribution above the compulsory rate. }
+    SG: { label: CPF details, required: false, help_text: Optional. Add anything the company pays on top of the CPF contributions the law requires. }
     CA: { help_text: "e.g. a group RRSP with matching contributions of up to 4% of salary" }
 - key: benefits.description
   section_key: benefits
@@ -213,6 +223,7 @@
   default_value: true
   jurisdiction_overrides:
     DE: { label: Depends on proof of the right to work in Germany }
+    SG: { label: Depends on the right to work or a work pass }
     US: { label: Depends on Form I-9 work authorization }
 - { key: conditions.references, section_key: conditions, label: Depends on satisfactory references, type: yes_no, sort_order: 20, default_value: true }
 - { key: conditions.background_check, section_key: conditions, label: Depends on a background check, type: yes_no, sort_order: 30 }

@@ -55,6 +55,15 @@ export function sampleValues(code: string): LetterState["values"] {
     GB: { "leave.public_holidays": "in_addition" },
     AU: { "pay.frequency": "bi_weekly", "collective.name": "Professional Employees Award 2020", "workplace.hours_per_week": "38" },
     NZ: { "pay.frequency": "bi_weekly", "notice.option": "custom", "notice.custom_period": "four weeks’ notice", "probation.months": "trial_90" },
+    SG: {
+      "pay.base_amount": "6500",
+      "pay.period": "month",
+      "probation.months": "3",
+      "leave.days": "18",
+      "notice.option": "custom",
+      "notice.custom_period": "one month’s notice",
+      "acceptance.place": "Singapore",
+    },
     CA: { "pay.frequency": "bi_weekly", "probation.months": "3", "pension.terms": "a group RRSP with matching contributions of up to 4% of salary." },
     US: { "pay.frequency": "semi_monthly", "employment.flsa_status": "non_exempt", "acceptance.place": "New York, NY" },
   };

@@ -8,8 +8,8 @@ import { createTestUser, seedCompanies, seedLetter, signInAsNewUser, testAdmin, 
 // PDFs: watermarked previews through the API (headless Chrome on the server), issued versions with stored final
 // PDFs, every style in every launch country through the print page, and pixel snapshots of page 1 per style.
 
-const LAUNCH = ["DE", "IE", "NL", "GB", "AU", "NZ", "CA-ON", "CA-BC", "CA-AB", "US", "US-CA", "US-NY"];
-const STYLES = ["classic", "modern", "minimal", "executive", "bold"];
+const LAUNCH = ["DE", "IE", "NL", "GB", "AU", "NZ", "SG", "CA-ON", "CA-BC", "CA-AB", "US", "US-CA", "US-NY"];
+const STYLES = ["classic", "modern", "minimal", "executive", "bold", "heritage", "prestige", "editorial", "atelier", "horizon"];
 const A4 = [595.28, 841.89];
 const LETTER = [612, 792];
 
@@ -162,7 +162,7 @@ test.describe("issued versions", () => {
 });
 
 test.describe("every style in every launch country", () => {
-  // 60 PDFs: one at a time, so they don't crowd out the rest of the suite on a shared local server.
+  // 130 PDFs: one country at a time, so they don't crowd out the rest of the suite on a shared local server.
   test.describe.configure({ mode: "serial" });
   test.skip(({ isMobile }) => isMobile, "Print layout doesn't depend on the device.");
   let userId = "";
@@ -173,7 +173,7 @@ test.describe("every style in every launch country", () => {
   });
 
   for (const code of LAUNCH) {
-    test(`${code}: all five styles print with a footer on every page`, async ({ page }) => {
+    test(`${code}: every style prints with a footer on every page`, async ({ page }) => {
       const letterId = await seedLetter(userId, companyId, { jurisdiction: code, values: sampleValues(code) });
       const size = code.startsWith("US") || code.startsWith("CA") ? LETTER : A4;
       for (const style of STYLES) {

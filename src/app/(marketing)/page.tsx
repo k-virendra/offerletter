@@ -63,8 +63,8 @@ export default async function HomePage() {
         />
         <Product
           title="Offer letters"
-          text="The right offer letter for every country you hire in: Europe, the UK, Australia, New Zealand, Canada and the US."
-          features={["Wording for each country, with state and province rules", "Five letter styles in your company’s colours", "Print-ready PDF with a handwritten-style signature"]}
+          text="The right offer letter for every country you hire in: Europe, the UK, Singapore, Australia, New Zealand, Canada and the US."
+          features={["Wording for each country, with state and province rules", "Ten letter styles in your company’s colours, five of them premium", "Print-ready PDF with a handwritten-style signature"]}
           price={
             letterPrice ? (
               <>

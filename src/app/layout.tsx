@@ -6,7 +6,7 @@ import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: { default: BRAND.name, template: `%s · ${BRAND.name}` },
-  description: "Business websites with your own domain and email, set up for you, and offer letters for hiring in Europe, the UK, Australia, New Zealand, Canada or the US.",
+  description: "Business websites with your own domain and email, set up for you, and offer letters for hiring in Europe, the UK, Singapore, Australia, New Zealand, Canada or the US.",
 };
 
 export const viewport: Viewport = { themeColor: "#0F6E5F" };

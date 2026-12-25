@@ -811,6 +811,81 @@ Yours sincerely,
 Example Engineering GmbH never charges candidates fees."
 `;
 
+exports[`SG > reads as expected 1`] = `
+"Offer of employment: Senior Backend Engineer
+
+Singapore, 16 October 2026
+
+Dear Lena,
+
+We are pleased to offer you the position of Senior Backend Engineer in our Platform team at Example Engineering GmbH. This letter sets out the main terms of our offer.
+
+## Your role and start date
+
+You will report to Jonas Becker, Engineering Manager. Your employment will begin on 1 December 2026.
+
+## Place and hours of work
+
+You will work at our Munich office, with up to two days of remote work a week. Your contractual hours of work will be 40 hours a week, not counting meal breaks.
+
+## Salary
+
+Your basic salary will be $6,500 a month before deductions, paid monthly by bank transfer, within seven days after the end of each salary period.
+
+| Component | Gross amount |
+| Annual basic salary | $78,000.00 |
+| Each payment (12 a year) | $6,500.00 |
+
+If the Employment Act entitles you to overtime pay, we will pay it at no less than the rate the Act requires.
+
+## Annual bonus
+
+You will be eligible for an annual bonus of up to 10% of your annual gross salary, based on targets agreed each year, under the terms of the company’s bonus plan in effect at the time.
+
+## Probation
+
+The first 3 months of your employment will be a probation period. During this time either party may end the employment by giving one week’s notice in writing.
+
+## Leave
+
+You will receive 18 days of paid annual leave each year, and never less than the Employment Act gives you for your length of service. You will also receive paid public holidays, paid sick leave, and any childcare, maternity, paternity or other leave you qualify for by law.
+
+## Notice periods
+
+After any probation period, either party may end the employment by giving the other one month’s notice in writing, or by paying salary in place of notice.
+
+## Central Provident Fund (CPF)
+
+If you are a Singapore citizen or permanent resident, the company will make the employer’s CPF contributions for you at the rates required by law, and will deduct your own share from your salary.
+
+## Benefits
+
+You will also receive a monthly public transport allowance, a company pension contribution and a learning budget of €1,000 a year.
+
+## Relocation support
+
+To help with your move, we will provide a one-off relocation allowance of €3,000 gross.
+
+## Key employment terms
+
+The Employment Act requires us to give you your key employment terms in writing. If this letter doesn’t set out a term that applies to you, such as your main duties, your daily hours and rest day, fixed allowances and deductions, overtime or medical benefits, we will give it to you in writing no later than 14 days after you start.
+
+## Conditions of this offer
+
+This offer depends on:
+
+- proof of your right to work in Singapore or, if you need one, a valid work pass issued by the Ministry of Manpower before you start
+- references that are satisfactory to the company
+
+Please confirm that you accept this offer by signing and returning a copy of this letter by 30 October 2026. We look forward to working with you.
+
+Yours sincerely,
+
+[For Example Engineering GmbH] [Accepted by the candidate: I accept this offer on the terms set out above.]
+
+Example Engineering GmbH never charges candidates fees."
+`;
+
 exports[`US > reads as expected 1`] = `
 "Offer of employment: Senior Backend Engineer
 

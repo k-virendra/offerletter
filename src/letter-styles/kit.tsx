@@ -14,6 +14,8 @@ export const PAPER = {
 export const INK = "#1A1D23";
 export const MUTED = "#474C55";
 export const RULE = "#D9D9D4";
+/** A soft gold for hairlines and ornaments in the premium styles. Too light for text on white. */
+export const GOLD = "#B8975A";
 
 /** How empty required fields show: buttons that jump to the field, plain labels (PDF preview), or nothing. */
 export type ChipMode = "interactive" | "static";
@@ -225,9 +227,48 @@ export type PageProps = { doc: LetterDocument; index: number; count: number; chi
 
 export type LetterStyle = {
   key: string;
+  /** Marked "Premium" where people choose a style. Every style costs the same. */
+  premium?: true;
   Page: (props: PageProps) => ReactNode;
   flow: (doc: LetterDocument) => FlowItem[];
 };
+
+const BLANK = "______________";
+
+export type SignatureSide = { heading: string; name: ReactNode; second: ReactNode; place: ReactNode; mark?: ReactNode };
+
+/** What goes in the two signature blocks, for each style to lay out: the company's first, then the candidate's. */
+export function signatureSides(doc: LetterDocument): [SignatureSide, SignatureSide] {
+  const { company, candidate, placeLabel, dateLabel } = doc.signatures;
+  return [
+    {
+      heading: company.heading,
+      name: <Runs runs={company.name} />,
+      second: <Runs runs={company.title} />,
+      place: (
+        <>
+          {placeLabel}: <Runs runs={company.place} /> · {dateLabel}: {BLANK}
+        </>
+      ),
+      mark: <SignatureMark signature={company.signature} />,
+    },
+    {
+      heading: candidate.heading,
+      name: <Runs runs={candidate.name} />,
+      second: candidate.note,
+      place: (
+        <>
+          {placeLabel}: {BLANK} · {dateLabel}: {BLANK}
+        </>
+      ),
+    },
+  ];
+}
+
+/** The offer's key facts for a summary strip, in this order. Facts a letter doesn't have are left out. */
+export function summaryFacts(doc: LetterDocument, ids = ["start_date", "annual_salary", "holiday", "reply_by"]): LetterDocument["keyFacts"] {
+  return ids.flatMap((id) => doc.keyFacts.find((fact) => fact.id === id) ?? []);
+}
 
 /** The page box every style uses: fixed paper size, content in `data-flow`, footer at the bottom. */
 export function PageBox({

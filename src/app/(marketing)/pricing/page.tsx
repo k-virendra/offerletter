@@ -47,7 +47,7 @@ export default async function PricingPage() {
         text="Make a job offer letter in your company’s name, with wording for the country you’re hiring in. Fill in a form, check the preview, pay and download the PDF."
         price={letterPrice ? <Price amount={letterPrice} unit="per letter, no subscription" /> : null}
         note="Previews are free and carry a watermark. You pay only for a letter you want to use."
-        features={["Wording for each country, with state and province rules", "Five letter styles in your company’s colours", "Print-ready PDF, without the watermark", `Free corrections for ${POLICY.correctionDays} days`]}
+        features={["Wording for each country, with state and province rules", "Ten letter styles in your company’s colours, five of them premium", "Print-ready PDF, without the watermark", `Free corrections for ${POLICY.correctionDays} days`]}
         facts={[
           ["Delivery", "PDF ready right after payment"],
           ["Refund", `Full, if it isn’t delivered within ${POLICY.letterDeliveryHours} hours or has a fault we can’t fix`],

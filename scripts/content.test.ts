@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { STYLE_KEYS } from "../src/letter-styles";
 import { fieldSchema } from "../src/lib/content/schema";
 import { loadContent, placeholderKeys } from "./content";
 
@@ -7,10 +8,14 @@ describe("content files", () => {
 
   it("load and pass every cross-check", () => {
     expect(content.jurisdictions.length).toBeGreaterThanOrEqual(14);
-    expect(content.templates.map((t) => t.key)).toEqual(["classic", "modern", "minimal", "executive", "bold"]);
+    expect(content.templates.map((t) => t.key)).toEqual(["classic", "modern", "minimal", "executive", "bold", "heritage", "prestige", "editorial", "atelier", "horizon"]);
   });
 
-  it("use A4 in Europe, Australia and New Zealand and US Letter in North America", () => {
+  it("give every letter style a layout, and every layout a style", () => {
+    expect(content.templates.map((t) => t.key).sort()).toEqual([...STYLE_KEYS].sort());
+  });
+
+  it("use A4 in Europe and Asia-Pacific and US Letter in North America", () => {
     for (const j of content.jurisdictions) {
       const northAmerica = j.code === "US" || j.code === "CA" || j.code.startsWith("US-") || j.code.startsWith("CA-");
       expect(j.paper_size, j.code).toBe(northAmerica ? "letter" : "a4");

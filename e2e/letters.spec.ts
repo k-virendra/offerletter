@@ -117,6 +117,20 @@ test("switching the style and colour changes the preview", async ({ page, isMobi
   await expect(page.getByText("Darkened for text")).toBeVisible();
 });
 
+test("a letter can start in a premium style", async ({ page, isMobile }) => {
+  const { userId } = await signInAsNewUser(page, "premium-style", "/letters/new");
+  await seedCompanies(userId, ["Merlion Example Pte. Ltd."], { country_code: "SG" });
+  await page.goto("/letters/new");
+  await expect(page.getByText("Premium", { exact: true })).toHaveCount(5);
+  await page.getByRole("radio", { name: /^Prestige/ }).check();
+  await page.getByRole("button", { name: "Continue to details" }).click();
+  await page.waitForURL(/\/edit$/);
+  // The style menu is in the desktop top bar; phones see the style in the preview's caption.
+  if (!isMobile) await expect(page.getByRole("combobox", { name: "Style" })).toHaveValue("prestige");
+  await showPreview(page, isMobile);
+  await expect(preview(page)).toContainText("Prestige · A4");
+});
+
 test("Pay & download takes you to the first empty field", async ({ page }) => {
   await startLetter(page);
   await page.getByRole("button", { name: /Pay & download/ }).click();

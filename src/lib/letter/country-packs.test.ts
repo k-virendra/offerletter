@@ -8,7 +8,7 @@ import type { Block, LetterDocument, LetterState } from "./types";
 // Every launch jurisdiction, built with complete sample answers: no gaps, the sections the law requires, the right
 // paper and money, and a text snapshot of the letter for review (src/lib/letter/__snapshots__).
 
-const LAUNCH = ["DE", "IE", "NL", "GB", "AU", "NZ", "CA-ON", "CA-BC", "CA-AB", "US", "US-CA", "US-NY"] as const;
+const LAUNCH = ["DE", "IE", "NL", "GB", "AU", "NZ", "SG", "CA-ON", "CA-BC", "CA-AB", "US", "US-CA", "US-NY"] as const;
 const TODAY = "2026-10-16";
 
 function sampleState(code: string): LetterState {
@@ -49,6 +49,7 @@ const EXPECTED_LOCKS: Record<(typeof LAUNCH)[number], string[]> = {
   GB: ["pension", "written_terms"],
   AU: ["pension", "required_information"],
   NZ: ["pension", "required_information", "written_terms"],
+  SG: ["pension", "written_terms"],
   "CA-ON": [],
   "CA-BC": [],
   "CA-AB": [],
@@ -86,7 +87,7 @@ describe.each(LAUNCH)("%s", (code) => {
     expect(doc.paperSize).toBe(code.startsWith("US") || code.startsWith("CA") ? "letter" : "a4");
     const salary = doc.sections.find((s) => s.key === "compensation")!;
     expect(salary.blocks.map(blockText).join(" ")).toContain(
-      { EUR: "€78,000", GBP: "£78,000", AUD: "$78,000", NZD: "$78,000", CAD: "$78,000", USD: "$78,000" }[context.jurisdiction.currency]!,
+      { EUR: "€78,000", GBP: "£78,000", AUD: "$78,000", NZD: "$78,000", SGD: "$78,000", CAD: "$78,000", USD: "$78,000" }[context.jurisdiction.currency]!,
     );
   });
 
@@ -126,6 +127,16 @@ describe("country rules", () => {
       "With bank holidays included, the legal minimum is 28 days",
     );
     expect(crossFieldErrors({ "leave.public_holidays": "in_addition", "leave.days": "25" }, "GB")).toEqual({});
+  });
+
+  it("sets out Singapore's notice periods when none is agreed, and quotes monthly pay", () => {
+    const context = contextFor("SG");
+    const state = sampleState("SG");
+    const text = letterText(buildLetterDocument(context, EXAMPLE_ENGINEERING, { ...state, values: { ...state.values, "notice.option": "statutory" } }, { date: TODAY }));
+    expect(text).toContain("| 26 weeks to less than 2 years | 1 week |");
+    expect(text).toContain("| 5 years or more | 4 weeks |");
+    expect(text).toContain("$6,500 a month");
+    expect(context.fields.find((f) => f.key === "pay.period")!.defaultValue).toBe("month");
   });
 
   it("checks that a fixed term ends after it starts", () => {

@@ -5,3 +5,9 @@
 - { key: minimal, name: Minimal, description: "Generous white space and small-caps labels.", default_accent: "#3D4451", sort_order: 30 }
 - { key: executive, name: Executive, description: "A tinted side column with company details on page 1.", default_accent: "#6B2D4F", sort_order: 40 }
 - { key: bold, name: Bold, description: "Colour blocks in the header, still print-friendly.", default_accent: "#A3441F", sort_order: 50 }
+# Premium styles. They cost the same as the others; the layout marks them as premium (src/letter-styles/<key>).
+- { key: heritage, name: Heritage, description: "A fine double frame, monogram and engraved-style titles.", default_accent: "#1D4B3A", sort_order: 60 }
+- { key: prestige, name: Prestige, description: "A deep header with a gold line and the offer’s key facts.", default_accent: "#1F3A68", sort_order: 70 }
+- { key: editorial, name: Editorial, description: "Set like a magazine feature, with a very large title.", default_accent: "#8C2F2B", sort_order: 80 }
+- { key: atelier, name: Atelier, description: "A coloured spine, a pale monogram and airy lettering.", default_accent: "#7A5230", sort_order: 90 }
+- { key: horizon, name: Horizon, description: "Angled planes of colour in the corners.", default_accent: "#0E5A8A", sort_order: 100 }

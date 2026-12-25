@@ -38,6 +38,12 @@ export function tintOf(hex: string, share = 0.1): string {
   return toHex(toRgb(hex).map((c) => Math.round(255 - (255 - c) * share)) as [number, number, number]);
 }
 
+/** A deep shade of a colour for dark panels with white text (`share` is how much of the colour is kept). */
+export function shadeOf(hex: string, share = 0.5): string {
+  const night = [11, 15, 23] as const;
+  return toHex(toRgb(hex).map((c, i) => Math.round(night[i]! + (c - night[i]!) * share)) as [number, number, number]);
+}
+
 /** The colour letters use for text: the brand colour itself, or a darker shade of it when it's too light. */
 export function readableAccent(hex: string): { hex: string; darkened: boolean } {
   let rgb = toRgb(hex);

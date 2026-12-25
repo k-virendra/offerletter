@@ -10,6 +10,7 @@ import { CompanyForm } from "@/components/companies/company-form";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { LetterPages } from "@/letter-styles/letter-pages";
+import { isPremiumStyle } from "@/letter-styles";
 import { PAPER } from "@/letter-styles/kit";
 import { readableAccent } from "@/lib/color";
 import { companyInitials, letterSummaryShort } from "@/lib/companies/format";
@@ -235,7 +236,7 @@ export function NewLetterForm({
             <fieldset className="flex flex-col gap-3" disabled={!company}>
               <legend className="text-lg font-semibold">Letter style</legend>
               <p className="-mt-1 text-sm text-ink-2">
-                {company ? `Previews use ${company.summary.name}’s brand colour. ` : ""}You can switch style any time before paying.
+                {company ? `Previews use ${company.summary.name}’s brand colour. ` : ""}Every style costs the same, premium ones included, and you can switch any time before paying.
               </p>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(196px,1fr))] gap-4">
                 {thumbnails.map(({ template, doc }) => {
@@ -258,7 +259,10 @@ export function NewLetterForm({
                       <span className="flex min-h-11 items-center gap-2 px-3 py-2">
                         <input type="radio" name="style" value={template.key} checked={checked} onChange={() => setTemplateKey(template.key)} className="size-4 accent-evergreen-600" />
                         <span className="flex flex-col">
-                          <span className="text-sm font-semibold">{template.name}</span>
+                          <span className="flex flex-wrap items-center gap-x-2 text-sm font-semibold">
+                            {template.name}
+                            {isPremiumStyle(template.key) ? <span className="rounded-full bg-marigold-100 px-2 text-xs leading-5 font-semibold text-marigold-800">Premium</span> : null}
+                          </span>
                           {template.description ? <span className="text-xs text-muted">{template.description}</span> : null}
                         </span>
                       </span>

@@ -1,0 +1,104 @@
+# Singapore. DRAFT wording for legal review. Nothing here is legal advice.
+jurisdiction: SG
+clauses:
+  - section: candidate
+    title: Offer of employment
+    body: |
+      Dear {{candidate.greeting_name}},
+
+      We are pleased to offer you the position of {{position.job_title}}{{#if position.department}} in our {{position.department}} team{{/if}} at {{company.legal_name}}. This letter sets out the main terms of our offer.
+
+  - section: position
+    body: |
+      You will report to {{position.reports_to}}. Your employment will begin on {{position.start_date}}{{#if position.contract_type == "fixed_term"}} and is for a fixed term ending on {{position.end_date}}{{/if}}.
+    legal_notes: Start date and, for fixed terms, the length of employment are key employment terms (KETs).
+
+  - section: workplace
+    title: Place and hours of work
+    body: |
+      You will work at {{workplace.location}}. Your contractual hours of work will be {{workplace.hours_per_week}} hours a week, not counting meal breaks.
+    legal_notes: Part 4 of the Employment Act (rest days, hours, overtime) limits contractual hours to 44 a week. It covers workmen with a basic salary up to $4,500 a month and other employees up to $2,600, and not managers or executives.
+
+  - section: compensation
+    title: Salary
+    body: |
+      Your basic salary will be {{pay.base_amount}} a {{#if pay.period == "month"}}month{{else}}year{{/if}} before deductions, paid {{pay.frequency_label}} by bank transfer, within seven days after the end of each salary period.
+
+      | Component | Gross amount |
+      |---|---:|
+      | Annual basic salary | {{pay.annual_amount}} |
+      | Each payment ({{pay.instalments}} a year) | {{pay.period_amount}} |
+
+      If the Employment Act entitles you to overtime pay, we will pay it at no less than the rate the Act requires.
+    legal_notes: Employment Act - salary at least once a month, within 7 days after the end of the salary period; overtime within 14 days. Amounts are in Singapore dollars.
+
+  - section: bonus
+    body: |
+      You will be eligible for an annual bonus of {{bonus.terms}}, under the terms of the company’s bonus plan in effect at the time.
+
+  - section: probation
+    editor_help: The law sets no maximum probation period. Three to six months is usual.
+    body: |
+      {{#if probation.months == "0"}}There is no probation period.{{else}}The first {{probation.months}} of your employment will be a probation period. During this time either party may end the employment by giving one week’s notice in writing.{{/if}}
+    legal_notes: Notice must be the same for employer and employee (Employment Act). The probation period is a KET.
+
+  - section: leave
+    title: Leave
+    body: |
+      You will receive {{leave.days}} days of paid annual leave each year, and never less than the Employment Act gives you for your length of service. You will also receive paid public holidays, paid sick leave, and any childcare, maternity, paternity or other leave you qualify for by law.
+    legal_notes: Annual leave of 7 days in the first year, plus 1 day for each further year up to 14. Statutory annual and sick leave start after 3 months of service. 11 paid public holidays a year.
+
+  - section: notice
+    editor_help: The Employment Act requires the same notice period for the company and the employee.
+    body: |
+      {{#if notice.option == "custom"}}After any probation period, either party may end the employment by giving the other {{notice.custom_period}} in writing, or by paying salary in place of notice.{{else}}After any probation period, either party may end the employment by giving notice in writing, or by paying salary in place of notice. The notice period is the one in the Employment Act, which depends on your length of service:
+
+      | Length of service | Notice |
+      |---|---|
+      | Less than 26 weeks | 1 day |
+      | 26 weeks to less than 2 years | 1 week |
+      | 2 years to less than 5 years | 2 weeks |
+      | 5 years or more | 4 weeks |
+      {{/if}}
+    legal_notes: The table is the Employment Act's default where a contract sets no notice period. Notice periods must be equal for both sides. The notice period is a KET.
+
+  - section: pension
+    title: Central Provident Fund (CPF)
+    locked: true
+    locked_reason: Included in every Singapore letter
+    editor_help: CPF contributions are compulsory for Singapore citizens and permanent residents, and aren’t made for foreign employees.
+    body: |
+      If you are a Singapore citizen or permanent resident, the company will make the employer’s CPF contributions for you at the rates required by law, and will deduct your own share from your salary.{{#if pension.terms}} {{pension.terms}}{{/if}}
+    legal_notes: Central Provident Fund Act 1953. Keep the wording rate-free - rates change by age and year, and new permanent residents start on lower ones.
+
+  - section: benefits
+    body: |
+      You will also receive {{benefits.description}}.
+
+  - section: relocation
+    body: |
+      To help with your move, we will provide {{relocation.description}}.
+
+  - section: written_terms
+    title: Key employment terms
+    locked: true
+    locked_reason: Required in Singapore
+    body: |
+      The Employment Act requires us to give you your key employment terms in writing. If this letter doesn’t set out a term that applies to you, such as your main duties, your daily hours and rest day, fixed allowances and deductions, overtime or medical benefits, we will give it to you in writing no later than 14 days after you start.
+    legal_notes: KETs apply to employees covered by the Employment Act who are employed for 14 days or more (since 1 April 2016).
+
+  - section: conditions
+    body: |
+      {{#if conditions.right_to_work or conditions.references or conditions.background_check}}This offer depends on:
+
+      {{#if conditions.right_to_work}}- proof of your right to work in Singapore or, if you need one, a valid work pass issued by the Ministry of Manpower before you start
+      {{/if}}{{#if conditions.references}}- references that are satisfactory to the company
+      {{/if}}{{#if conditions.background_check}}- a satisfactory background check, carried out with your consent
+      {{/if}}{{/if}}
+    legal_notes: Employment of Foreign Manpower Act 1990 (work passes); Personal Data Protection Act 2012 (consent for checks).
+
+  - section: acceptance
+    body: |
+      Please confirm that you accept this offer by signing and returning a copy of this letter by {{acceptance.reply_by}}. We look forward to working with you.
+
+      Yours sincerely,
