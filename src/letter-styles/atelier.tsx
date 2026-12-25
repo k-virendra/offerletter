@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { companyInitials } from "@/lib/companies/format";
 import type { LetterDocument } from "@/lib/letter/types";
-import { Flow, INK, LogoOrWordmark, MUTED, PageBox, PageLabel, RULE, Runs, sectionItems, signatureSides, standardFlow, type BlockLook, type LetterStyle } from "./kit";
+import { Flow, INK, LogoOrWordmark, LogoWatermark, MUTED, PageBox, PageLabel, RULE, Runs, sectionItems, signatureSides, standardFlow, type BlockLook, type LetterStyle } from "./kit";
 
 // Atelier: a coloured spine carrying the company's name, a large pale monogram and airy geometric lettering.
 
@@ -33,6 +33,7 @@ function Page({ doc, index, count, children }: { doc: LetterDocument; index: num
   const first = index === 0;
   return (
     <PageBox doc={doc} className="font-sans" style={{ padding: first ? "50px 64px 0 112px" : "42px 64px 0 78px", fontSize: 13.5, lineHeight: 1.52, color: INK }}>
+      <LogoWatermark doc={doc} left={first ? SPINE.first : SPINE.rest} />
       <Spine doc={doc} first={first} />
       {first ? (
         <>

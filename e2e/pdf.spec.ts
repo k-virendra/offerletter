@@ -1,15 +1,17 @@
 import { expect, test, type Page } from "@playwright/test";
 import { PDFDict, PDFDocument, PDFName, PDFString } from "pdf-lib";
+import sharp from "sharp";
 import { extractText, getDocumentProxy } from "unpdf";
 import { LENA_VALUES, sampleValues } from "../src/lib/letter/samples";
 import { signRenderToken } from "../src/lib/pdf/token";
-import { createTestUser, seedCompanies, seedLetter, signInAsNewUser, testAdmin, withUpcomingDates } from "./support/accounts";
+import { createTestUser, seedCompanies, seedLetter, seedLogo, signInAsNewUser, testAdmin, withUpcomingDates } from "./support/accounts";
 
 // PDFs: watermarked previews through the API (headless Chrome on the server), issued versions with stored final
 // PDFs, every style in every launch country through the print page, and pixel snapshots of page 1 per style.
 
 const LAUNCH = ["DE", "IE", "NL", "GB", "AU", "NZ", "SG", "CA-ON", "CA-BC", "CA-AB", "US", "US-CA", "US-NY"];
 const STYLES = ["classic", "modern", "minimal", "executive", "bold", "heritage", "prestige", "editorial", "atelier", "horizon"];
+const PREMIUM = STYLES.slice(5);
 const A4 = [595.28, 841.89];
 const LETTER = [612, 792];
 
@@ -195,6 +197,32 @@ test.describe("every style in every launch country", () => {
         expect(await page.locator("[data-letter-page]").count()).toBe(pages);
       }
     });
+  }
+});
+
+test("premium styles print the company's logo faintly on every page, and only they do", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Print layout doesn't depend on the device.");
+  const userId = await createTestUser("pdf-logo-watermark");
+  const [company] = await seedCompanies(userId, ["Example Engineering GmbH"]);
+  const size = { width: 720, height: 180 };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180"><rect width="180" height="180" rx="36" fill="#E4572E"/><rect x="220" y="55" width="500" height="70" fill="#222222"/></svg>`;
+  await seedLogo(userId, company!.id, await sharp(Buffer.from(svg)).png().toBuffer(), size);
+  const letterId = await seedLetter(userId, company!.id, { jurisdiction: "DE", values: sampleValues("DE") });
+  for (const style of ["classic", ...PREMIUM]) {
+    await testAdmin().from("letters").update({ template_key: style }).eq("id", letterId);
+    await openPrintPage(page, letterId);
+    const pages = page.locator("[data-letter-page]");
+    const count = await pages.count();
+    expect(count, style).toBeGreaterThan(1);
+    for (let index = 0; index < count; index++) {
+      const mark = pages.nth(index).locator("[data-logo-watermark] img");
+      await expect(mark, `${style} page ${index + 1}`).toHaveCount(style === "classic" ? 0 : 1);
+      if (style !== "classic") expect(await mark.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth), `${style} page ${index + 1}`).toBe(size.width);
+    }
+    // It's decoration behind the text: the PDF has the same pages, and all of the letter's words.
+    const text = (await pagesText(await page.pdf({ preferCSSPageSize: true, printBackground: true }))).map(compact);
+    expect(text.length, style).toBe(count);
+    expect(text.at(-1), style).toContain("acceptedbythecandidate");
   }
 });
 

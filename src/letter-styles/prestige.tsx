@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { shadeOf } from "@/lib/color";
 import type { LetterDocument } from "@/lib/letter/types";
-import { Flow, GOLD, INK, LogoOrWordmark, MUTED, PageBox, PageLabel, RULE, Runs, sectionItems, signatureSides, standardFlow, summaryFacts, type BlockLook, type LetterStyle } from "./kit";
+import { Flow, GOLD, INK, LogoOrWordmark, LogoWatermark, MUTED, PageBox, PageLabel, RULE, Runs, sectionItems, signatureSides, standardFlow, summaryFacts, type BlockLook, type LetterStyle } from "./kit";
 
 // Prestige: a deep header in a dark shade of the accent, a gold line, and the offer's key facts underneath.
 
@@ -34,6 +34,7 @@ function Page({ doc, index, count, children }: { doc: LetterDocument; index: num
   const facts = summaryFacts(doc);
   return (
     <PageBox doc={doc} className="font-sans" style={{ fontSize: 13.5, lineHeight: 1.52, color: INK }}>
+      <LogoWatermark doc={doc} />
       {index === 0 ? (
         <>
           <header className="relative shrink-0 overflow-hidden text-white" style={{ background: deep, padding: "34px 68px 26px", borderBottom: `3px solid ${GOLD}` }}>

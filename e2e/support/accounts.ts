@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import type { Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import type { Database, TablesInsert } from "../../src/lib/supabase/database.types";
@@ -52,6 +53,15 @@ export async function seedCompanies(ownerId: string, names: string[], place?: { 
     .select("id, legal_name");
   if (error) throw new Error(`seedCompanies failed: ${error.message}`);
   return data;
+}
+
+/** Gives a company a stored logo, as uploading one in My companies would. */
+export async function seedLogo(ownerId: string, companyId: string, png: Buffer, size: { width: number; height: number }) {
+  const path = `${ownerId}/${companyId}/${randomBytes(16).toString("hex")}.png`;
+  const upload = await admin().storage.from("logos").upload(path, png, { contentType: "image/png" });
+  if (upload.error) throw new Error(`seedLogo upload failed: ${upload.error.message}`);
+  const { error } = await admin().from("companies").update({ logo_path: path, logo_width: size.width, logo_height: size.height }).eq("id", companyId);
+  if (error) throw new Error(`seedLogo failed: ${error.message}`);
 }
 
 /** A letter for the company that has been paid for (issuing is server work, done here with the secret key). */

@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { companyInitials } from "@/lib/companies/format";
 import type { LetterDocument } from "@/lib/letter/types";
-import { Flow, GOLD, INK, LogoOrWordmark, MUTED, PageBox, PageLabel, Runs, sectionItems, signatureSides, standardFlow, type BlockLook, type LetterStyle } from "./kit";
+import { Flow, GOLD, INK, LogoOrWordmark, LogoWatermark, MUTED, PageBox, PageLabel, Runs, sectionItems, signatureSides, standardFlow, type BlockLook, type LetterStyle } from "./kit";
 
 // Heritage: engraved stationery. A double frame with set-in corners, a monogram and centred titles.
 
@@ -55,6 +55,7 @@ function Page({ doc, index, count, children }: { doc: LetterDocument; index: num
   const contact = [doc.company.website, doc.company.phone, doc.company.registration].filter(Boolean).join("  ·  ");
   return (
     <PageBox doc={doc} className="font-serif" style={{ padding: index === 0 ? "50px 84px 0" : "50px 84px 0", fontSize: 13.5, lineHeight: 1.5, color: INK }}>
+      <LogoWatermark doc={doc} />
       <Frame doc={doc} />
       {index === 0 ? (
         <header className="flex flex-col items-center text-center">

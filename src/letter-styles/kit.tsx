@@ -196,6 +196,24 @@ export function LogoOrWordmark({
   );
 }
 
+/**
+ * The company's logo, large and very faint in the middle of the page, for the premium styles. Nothing without a
+ * logo. It sits behind the text (.letter-page is its own stacking context) and takes no part in the layout, so page
+ * breaks are the same with or without it. `left` is the width of a side panel to leave out when centring.
+ */
+export function LogoWatermark({ doc, left = 0 }: { doc: LetterDocument; left?: number }) {
+  const logo = doc.company.logo;
+  if (!logo) return null;
+  const paper = PAPER[doc.paperSize];
+  const scale = Math.min((paper.width * 0.6) / logo.width, (paper.height * 0.3) / logo.height);
+  return (
+    <div aria-hidden data-logo-watermark className="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-center select-none" style={{ left, zIndex: -1, opacity: 0.07 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={logo.url} alt="" width={Math.round(logo.width * scale)} height={Math.round(logo.height * scale)} className="block max-w-none object-contain" />
+    </div>
+  );
+}
+
 /** "Page {{page}} of {{pages}}" with the page number styled by the caller. */
 export function PageLabel({ doc, index, count, number }: { doc: LetterDocument; index: number; count: number; number?: (n: number) => ReactNode }) {
   const template = doc.phrases.page ?? "{{page}} / {{pages}}";
@@ -227,7 +245,7 @@ export type PageProps = { doc: LetterDocument; index: number; count: number; chi
 
 export type LetterStyle = {
   key: string;
-  /** Marked "Premium" where people choose a style. Every style costs the same. */
+  /** Marked "Premium" where people choose a style, with the company's logo as a watermark. Every style costs the same. */
   premium?: true;
   Page: (props: PageProps) => ReactNode;
   flow: (doc: LetterDocument) => FlowItem[];

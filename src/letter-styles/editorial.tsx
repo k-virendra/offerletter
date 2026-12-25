@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import type { LetterDocument } from "@/lib/letter/types";
-import { BlockView, Flow, INK, LogoOrWordmark, MUTED, PageBox, Runs, signatureSides, standardFlow, summaryFacts, type BlockLook, type FlowItem, type LetterStyle } from "./kit";
+import { BlockView, Flow, INK, LogoOrWordmark, LogoWatermark, MUTED, PageBox, Runs, signatureSides, standardFlow, summaryFacts, type BlockLook, type FlowItem, type LetterStyle } from "./kit";
 
 // Editorial: set like a magazine feature. A very large light title, a lead paragraph and headings in the margin.
 
@@ -23,6 +23,7 @@ const look: BlockLook = {
 function Page({ doc, index, count, children }: { doc: LetterDocument; index: number; count: number; children: ReactNode }) {
   return (
     <PageBox doc={doc} className="font-display" style={{ padding: index === 0 ? "44px 68px 0" : "38px 68px 0", fontSize: 14.5, lineHeight: 1.45, color: INK, fontVariantNumeric: "lining-nums" }}>
+      <LogoWatermark doc={doc} />
       <header className="flex items-end justify-between gap-6 pb-3" style={{ borderBottom: `${index === 0 ? 4 : 2}px solid ${INK}` }}>
         {index === 0 ? (
           <LogoOrWordmark doc={doc} maxHeight={48} maxWidth={240} wordmark={<span className="text-[23px] leading-none font-semibold tracking-[-0.01em]">{doc.company.brand}</span>} />

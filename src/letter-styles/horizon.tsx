@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { shadeOf } from "@/lib/color";
 import type { LetterDocument } from "@/lib/letter/types";
-import { Flow, GOLD, INK, LogoOrWordmark, MUTED, PageBox, PageLabel, PAPER, Runs, sectionItems, signatureSides, standardFlow, summaryFacts, type BlockLook, type LetterStyle } from "./kit";
+import { Flow, GOLD, INK, LogoOrWordmark, LogoWatermark, MUTED, PageBox, PageLabel, PAPER, Runs, sectionItems, signatureSides, standardFlow, summaryFacts, type BlockLook, type LetterStyle } from "./kit";
 
 // Horizon: angled planes of colour in opposite corners, and the offer's key facts on a tinted card.
 
@@ -35,6 +35,7 @@ function Page({ doc, index, count, children }: { doc: LetterDocument; index: num
   const first = index === 0;
   return (
     <PageBox doc={doc} className="font-sans" style={{ padding: first ? "52px 72px 0" : "44px 72px 0", fontSize: 13.5, lineHeight: 1.52, color: INK }}>
+      <LogoWatermark doc={doc} />
       <Planes doc={doc} first={first} />
       {first ? (
         <header className="relative max-w-[380px]">
